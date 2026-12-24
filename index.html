@@ -385,70 +385,114 @@
       </div>
     </section>
 
-    <!-- 6. 3-Card Product Lineup (Center Highlight Card) -->
+    <!-- 6. E-Commerce Product Catalog & Shop Section -->
     <section class="section section-light" id="lineup">
       <div class="container">
-        <div class="section-header-left">
-          <h2 class="display-heading">Clear pricing. Easy ordering.</h2>
-          <p class="editorial-copy">Custom-cut to your exact width and height. Select your system below to configure and add to your order.</p>
+        <div class="shop-header">
+          <span class="shop-eyebrow">SHOP DIRECT &bull; SHIPPED NATIONWIDE FROM OHIO</span>
+          <h2 class="display-heading">Shop Custom Screens &amp; Vinyl Curtains.</h2>
+          <p class="editorial-copy">Built to your exact opening dimensions. Select your frame style, hardware color, and order online in minutes.</p>
+
+          <div class="shop-filters" role="tablist" aria-label="Product categories">
+            <button class="filter-pill active" role="tab" aria-selected="true" data-filter="all">All Products</button>
+            <button class="filter-pill" role="tab" aria-selected="false" data-filter="aluminum">Aluminum Frame Screens</button>
+            <button class="filter-pill" role="tab" aria-selected="false" data-filter="vinyl">PVC Vinyl Curtains</button>
+            <button class="filter-pill" role="tab" aria-selected="false" data-filter="commercial">Commercial &amp; Fixed</button>
+          </div>
         </div>
 
         <div class="three-col-grid">
-          <!-- Card 1 -->
-          <article class="lineup-card" data-product="Aluminum Frame Screen" data-price="389">
-            <div>
-              <span class="lineup-tag">From $389 &bull; Custom Sizing</span>
-              <h3>Aluminum Frame Screens</h3>
-              <p>Sleek retractable mesh screens with powder-coated side tracks in 4 architectural finishes.</p>
-              <div class="lineup-swatches">
-                <button class="swatch-dot" data-color="White" style="background:#FFFFFF; border-color:#CBD5E1;" aria-label="White"></button>
-                <button class="swatch-dot" data-color="Sand" style="background:#D8CFC2;" aria-label="Sand"></button>
-                <button class="swatch-dot" data-color="Clay" style="background:#A88B73;" aria-label="Clay"></button>
-                <button class="swatch-dot active" data-color="Bronze" style="background:#3E342F;" aria-label="Bronze"></button>
+          <!-- Card 1: Retractable Aluminum Frame Screen -->
+          <article class="ecom-card" data-category="aluminum" data-product="Retractable Aluminum Frame Screen" data-price="389">
+            <div class="ecom-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+                alt="Retractable Aluminum Frame Screen installed on a modern home patio"
+              />
+              <span class="ecom-badge">DIY Best Seller</span>
+            </div>
+            <div class="ecom-body">
+              <div class="ecom-meta-row">
+                <span class="ecom-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(4.9)</span></span>
+                <span class="ecom-shipping">&bull; Ships in 5–7 Days</span>
               </div>
+              <h3 class="ecom-title">Retractable Aluminum Frame Screen</h3>
+              <p class="ecom-specs">Custom Width &amp; Height &bull; Smooth Zip-Roll Track &bull; Bug &amp; UV Protection</p>
+              <div class="ecom-swatch-row">
+                <span class="ecom-swatch-label">Finish: <strong class="selected-finish">Bronze</strong></span>
+                <div class="lineup-swatches" role="radiogroup" aria-label="Aluminum frame finish">
+                  <button class="swatch-dot" data-color="White" style="background:#FFFFFF; border-color:#CBD5E1;" aria-label="White"></button>
+                  <button class="swatch-dot" data-color="Sand" style="background:#D8CBB8;" aria-label="Sand"></button>
+                  <button class="swatch-dot" data-color="Clay" style="background:#9C8B7A;" aria-label="Clay"></button>
+                  <button class="swatch-dot active" data-color="Bronze" style="background:#4A3C31;" aria-label="Bronze"></button>
+                </div>
+              </div>
+              <button class="pill-btn pill-dark pill-full open-config-btn">
+                <span>Configure &amp; Buy &rarr;</span>
+              </button>
             </div>
-            <button class="pill-btn pill-dark add-to-cart-btn">
-              <span>Configure &amp; Buy</span>
-              <span class="pill-circle" aria-hidden="true">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <path d="M5 12h14M13 5l7 7-7 7" />
-                </svg>
-              </span>
-            </button>
           </article>
 
-          <!-- Card 2 (Vibrant Accent Highlight Card) -->
-          <article class="lineup-card lineup-card-accent" data-product="PVC Vinyl Weather Curtain" data-price="279">
-            <div>
-              <span class="lineup-tag tag-light">Most Popular &bull; From $279</span>
-              <h3>PVC Vinyl Weather Curtains</h3>
-              <p>Crystal-clear 20-mil enclosures engineered to block wind, rain, and winter chill while preserving your view.</p>
+          <!-- Card 2: Clear PVC Vinyl Frame Screen & Curtain -->
+          <article class="ecom-card" data-category="vinyl" data-product="Clear PVC Vinyl Weather Screen" data-price="279">
+            <div class="ecom-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
+                alt="Clear PVC Vinyl Weather Screen enclosing an outdoor patio"
+              />
+              <span class="ecom-badge ecom-badge-accent">Most Popular &bull; All-Weather</span>
             </div>
-            <button class="pill-btn pill-white-on-accent add-to-cart-btn">
-              <span>Configure &amp; Buy</span>
-              <span class="pill-circle-dark" aria-hidden="true">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <path d="M5 12h14M13 5l7 7-7 7" />
-                </svg>
-              </span>
-            </button>
+            <div class="ecom-body">
+              <div class="ecom-meta-row">
+                <span class="ecom-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(5.0)</span></span>
+                <span class="ecom-shipping">&bull; Also Verified on Etsy</span>
+              </div>
+              <h3 class="ecom-title">Clear PVC Vinyl Weather Screen</h3>
+              <p class="ecom-specs">Crystal-Clear Heavy-Duty Vinyl &bull; Blocks Wind, Rain &amp; Cold &bull; Easy Roll-Up</p>
+              <div class="ecom-swatch-row">
+                <span class="ecom-swatch-label">Finish: <strong class="selected-finish">Bronze</strong> <span class="vinyl-pill">+ Clear Vinyl</span></span>
+                <div class="lineup-swatches" role="radiogroup" aria-label="PVC vinyl frame finish">
+                  <button class="swatch-dot" data-color="White" style="background:#FFFFFF; border-color:#CBD5E1;" aria-label="White"></button>
+                  <button class="swatch-dot" data-color="Sand" style="background:#D8CBB8;" aria-label="Sand"></button>
+                  <button class="swatch-dot" data-color="Clay" style="background:#9C8B7A;" aria-label="Clay"></button>
+                  <button class="swatch-dot active" data-color="Bronze" style="background:#4A3C31;" aria-label="Bronze"></button>
+                </div>
+              </div>
+              <button class="pill-btn pill-accent pill-full open-config-btn">
+                <span>Configure &amp; Buy &rarr;</span>
+              </button>
+            </div>
           </article>
 
-          <!-- Card 3 -->
-          <article class="lineup-card" data-product="Commercial & Fixed Screen" data-price="549">
-            <div>
-              <span class="lineup-tag">Wide Spans &bull; From $549</span>
-              <h3>Commercial &amp; Fixed Screens</h3>
-              <p>Large-opening architectural solutions for restaurant patios, multi-bay garages, and wide decks.</p>
+          <!-- Card 3: Commercial & Heavy-Duty Fixed Screen -->
+          <article class="ecom-card" data-category="commercial" data-product="Commercial & Fixed Frame Screen" data-price="549">
+            <div class="ecom-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80"
+                alt="Wide-span commercial patio and gazebo enclosure"
+              />
+              <span class="ecom-badge">Wide-Span Custom</span>
             </div>
-            <button class="pill-btn pill-dark add-to-cart-btn">
-              <span>Get Custom Quote</span>
-              <span class="pill-circle" aria-hidden="true">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <path d="M5 12h14M13 5l7 7-7 7" />
-                </svg>
-              </span>
-            </button>
+            <div class="ecom-body">
+              <div class="ecom-meta-row">
+                <span class="ecom-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(4.9)</span></span>
+                <span class="ecom-shipping">&bull; Custom Engineered</span>
+              </div>
+              <h3 class="ecom-title">Commercial &amp; Fixed Frame Screen</h3>
+              <p class="ecom-specs">Extra-Wide Openings &bull; Gazebos, Porches &amp; Commercial Patios &bull; Heavy-Duty Hardware</p>
+              <div class="ecom-swatch-row">
+                <span class="ecom-swatch-label">Finish: <strong class="selected-finish">Bronze</strong></span>
+                <div class="lineup-swatches" role="radiogroup" aria-label="Commercial frame finish">
+                  <button class="swatch-dot" data-color="White" style="background:#FFFFFF; border-color:#CBD5E1;" aria-label="White"></button>
+                  <button class="swatch-dot" data-color="Sand" style="background:#D8CBB8;" aria-label="Sand"></button>
+                  <button class="swatch-dot" data-color="Clay" style="background:#9C8B7A;" aria-label="Clay"></button>
+                  <button class="swatch-dot active" data-color="Bronze" style="background:#4A3C31;" aria-label="Bronze"></button>
+                </div>
+              </div>
+              <button class="pill-btn pill-dark pill-full open-config-btn">
+                <span>Configure &amp; Order &rarr;</span>
+              </button>
+            </div>
           </article>
         </div>
       </div>
@@ -603,6 +647,57 @@
           <span>Proceed to Custom Checkout</span>
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- Quick-Configure Modal -->
+  <div class="modal" id="configure-modal" hidden role="dialog" aria-modal="true" aria-labelledby="config-modal-title">
+    <div class="modal-backdrop" id="config-modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="config-modal-title">Configure Your Custom Screen</h3>
+        <button class="icon-btn" id="config-modal-close" aria-label="Close configurator">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <form class="modal-body config-form" id="config-form">
+        <div class="config-product-summary">
+          <strong id="config-product-name">Retractable Aluminum Frame Screen</strong>
+          <span id="config-product-price">From $389</span>
+        </div>
+        <div class="config-row-2">
+          <label class="config-field">
+            <span>Width (inches)</span>
+            <input type="number" id="config-width" min="24" max="288" value="96" required />
+          </label>
+          <label class="config-field">
+            <span>Height (inches)</span>
+            <input type="number" id="config-height" min="24" max="168" value="84" required />
+          </label>
+        </div>
+        <label class="config-field">
+          <span>Frame Color</span>
+          <select id="config-color">
+            <option value="White">White</option>
+            <option value="Sand">Sand</option>
+            <option value="Clay">Clay</option>
+            <option value="Bronze" selected>Bronze</option>
+          </select>
+        </label>
+        <label class="config-field">
+          <span>Mounting Type</span>
+          <select id="config-mount">
+            <option value="Inside Mount">Inside Mount (Recessed)</option>
+            <option value="Surface Mount">Surface Mount (Face of Frame)</option>
+          </select>
+        </label>
+        <button type="submit" class="pill-btn pill-accent pill-full">
+          <span>Add Custom Screen to Cart</span>
+        </button>
+      </form>
     </div>
   </div>
 

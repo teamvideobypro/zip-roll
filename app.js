@@ -50,12 +50,33 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  document.querySelectorAll('.lineup-swatches').forEach((group) => {
-    const dots = group.querySelectorAll('.swatch-dot');
+  // Category Filter Pills
+  const filterPills = document.querySelectorAll('.filter-pill');
+  const ecomCards = document.querySelectorAll('.ecom-card');
+  filterPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      filterPills.forEach((p) => {
+        p.classList.remove('active');
+        p.setAttribute('aria-selected', 'false');
+      });
+      pill.classList.add('active');
+      pill.setAttribute('aria-selected', 'true');
+      const filter = pill.dataset.filter;
+      ecomCards.forEach((card) => {
+        const match = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
+
+  document.querySelectorAll('.ecom-card').forEach((card) => {
+    const dots = card.querySelectorAll('.swatch-dot');
+    const finishLabel = card.querySelector('.selected-finish');
     dots.forEach((dot) => {
       dot.addEventListener('click', () => {
         dots.forEach((d) => d.classList.remove('active'));
         dot.classList.add('active');
+        if (finishLabel) finishLabel.textContent = dot.dataset.color;
       });
     });
   });
@@ -160,18 +181,52 @@ document.addEventListener('DOMContentLoaded', () => {
   cartClose?.addEventListener('click', () => cartDrawer.setAttribute('hidden', ''));
   cartBackdrop?.addEventListener('click', () => cartDrawer.setAttribute('hidden', ''));
 
-  document.querySelectorAll('.add-to-cart-btn').forEach((btn) => {
+  // Quick-Configure Modal
+  const configModal = document.getElementById('configure-modal');
+  const configClose = document.getElementById('config-modal-close');
+  const configBackdrop = document.getElementById('config-modal-backdrop');
+  const configForm = document.getElementById('config-form');
+  const configProductName = document.getElementById('config-product-name');
+  const configProductPrice = document.getElementById('config-product-price');
+  const configColorSelect = document.getElementById('config-color');
+  let activeConfigPrice = 389;
+
+  const closeConfigModal = () => configModal.setAttribute('hidden', '');
+  configClose?.addEventListener('click', closeConfigModal);
+  configBackdrop?.addEventListener('click', closeConfigModal);
+
+  document.querySelectorAll('.open-config-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const card = btn.closest('.lineup-card');
+      const card = btn.closest('.ecom-card');
       const name = card.dataset.product;
-      const price = Number(card.dataset.price);
+      activeConfigPrice = Number(card.dataset.price);
       const activeSwatch = card.querySelector('.swatch-dot.active');
-      const color = activeSwatch ? activeSwatch.dataset.color : 'Clear / Standard';
-      cart.push({ name, price, color });
-      renderCart();
-      cartDrawer.removeAttribute('hidden');
-      showToast(`Added ${name} (${color}) to your order.`);
+      const color = activeSwatch ? activeSwatch.dataset.color : 'Bronze';
+
+      configProductName.textContent = name;
+      configProductPrice.textContent = `From $${activeConfigPrice}`;
+      configColorSelect.value = color;
+      configModal.removeAttribute('hidden');
     });
+  });
+
+  configForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = configProductName.textContent;
+    const width = document.getElementById('config-width').value;
+    const height = document.getElementById('config-height').value;
+    const color = configColorSelect.value;
+    const mount = document.getElementById('config-mount').value;
+
+    cart.push({
+      name: `${name} (${width}" × ${height}")`,
+      price: activeConfigPrice,
+      color: `${color} • ${mount}`
+    });
+    renderCart();
+    closeConfigModal();
+    cartDrawer.removeAttribute('hidden');
+    showToast(`Added custom ${width}" × ${height}" ${name} to cart.`);
   });
 
   document.getElementById('checkout-btn')?.addEventListener('click', () => {
