@@ -366,18 +366,23 @@ button {
 
 /* 1. Hero Section */
 .hero-section {
-  padding: 24px 0 48px;
+  padding: 16px 24px 48px;
+}
+
+.hero-section .container {
+  max-width: 100%;
+  padding: 0;
 }
 
 .hero-frame {
   position: relative;
   border-radius: var(--radius);
   overflow: hidden;
-  min-height: 580px;
+  min-height: 640px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 32px;
+  padding: 40px 56px;
   color: #FFFFFF;
 }
 
@@ -430,21 +435,21 @@ button {
 }
 
 .hero-copy {
-  max-width: 600px;
+  max-width: 720px;
 }
 
 .hero-title {
-  font-size: 52px;
+  font-size: clamp(44px, 4.6vw, 68px);
   font-weight: 600;
   color: #FFFFFF;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .hero-subtitle {
-  font-size: 16px;
-  color: rgba(255, 255, 255, 0.88);
-  margin-bottom: 24px;
-  max-width: 500px;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 28px;
+  max-width: 560px;
 }
 
 .hero-cta-row {
