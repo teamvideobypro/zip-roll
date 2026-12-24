@@ -162,6 +162,145 @@ button {
   background-color: var(--bg-warm);
 }
 
+/* 1. Top Utility Bar */
+.utility-bar {
+  background-color: var(--bg-dark);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  padding: 8px 0;
+}
+
+.utility-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.utility-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.utility-left .sep {
+  opacity: 0.4;
+}
+
+.etsy-mini-badge {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.cart-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background-color: var(--bg-warm);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.hero-app-strip {
+  position: relative;
+  z-index: 2;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.four-col-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.compare-card {
+  border-radius: var(--radius);
+  padding: 32px;
+}
+
+.compare-without {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+}
+
+.compare-with {
+  background-color: var(--bg-dark);
+  color: #FFFFFF;
+}
+
+.compare-with h3 {
+  color: #FFFFFF;
+}
+
+.compare-card h3 {
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.compare-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.review-card {
+  background-color: var(--bg-warm);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stars {
+  color: #D97706;
+  font-size: 15px;
+}
+
+.review-quote {
+  font-size: 15px;
+  flex: 1;
+}
+
+.review-author {
+  font-size: 14px;
+}
+
+@media (max-width: 1100px) {
+  .four-col-shop-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .four-col-shop-grid, .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Header */
 .site-header {
   position: sticky;

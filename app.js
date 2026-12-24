@@ -1,22 +1,27 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Dropdown Menu
-  const dropdownItem = document.querySelector('.has-dropdown');
-  const dropdownTrigger = document.querySelector('.dropdown-trigger');
-
-  if (dropdownTrigger && dropdownItem) {
-    dropdownTrigger.addEventListener('click', (e) => {
+  // 1. Dropdown Menus (multiple)
+  document.querySelectorAll('.has-dropdown').forEach((item) => {
+    const trigger = item.querySelector('.dropdown-trigger');
+    trigger?.addEventListener('click', (e) => {
       e.stopPropagation();
-      const isOpen = dropdownItem.classList.toggle('open');
-      dropdownTrigger.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!dropdownItem.contains(e.target)) {
-        dropdownItem.classList.remove('open');
-        dropdownTrigger.setAttribute('aria-expanded', 'false');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.has-dropdown').forEach((d) => {
+        d.classList.remove('open');
+        d.querySelector('.dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
       }
     });
-  }
+  });
+
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.has-dropdown').forEach((d) => {
+      d.classList.remove('open');
+      d.querySelector('.dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+    });
+  });
 
   // 2. Mobile Drawer
   const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
@@ -127,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const cartClose = document.getElementById('cart-close');
   const cartBackdrop = document.getElementById('cart-backdrop');
   const cartItemsEl = document.getElementById('cart-items');
-  const cartCountEl = document.getElementById('cart-count');
+  const cartSummaryEl = document.getElementById('cart-summary');
   const cartSubtotalEl = document.getElementById('cart-subtotal');
   const toastEl = document.getElementById('toast');
 
@@ -143,9 +148,9 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const renderCart = () => {
-    cartCountEl.textContent = String(cart.length);
     const total = cart.reduce((sum, item) => sum + item.price, 0);
-    cartSubtotalEl.textContent = `$${total}`;
+    if (cartSummaryEl) cartSummaryEl.textContent = `$${total.toFixed(2)} • ${cart.length} Cart`;
+    cartSubtotalEl.textContent = `$${total.toFixed(2)}`;
 
     if (cart.length === 0) {
       cartItemsEl.innerHTML = '<p class="cart-empty">Your cart is empty. Configure a custom screen to get started.</p>';
