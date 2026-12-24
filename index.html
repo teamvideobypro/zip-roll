@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZIP-ROLL | Francis Zip Roll Screen — Custom DIY Retractable Screens</title>
+  <meta name="description" content="Custom-sized, DIY-friendly retractable screens and clear vinyl curtains shipped nationwide from Fort Loramie, Ohio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Minimal Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Francis Zip Roll Screen — ZIP-ROLL Home">
+        <span class="logo-wordmark">ZIP-ROLL</span>
+        <span class="logo-sub">Francis Zip Roll Screen</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li class="nav-item has-dropdown">
+            <button class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+              Retractable Screens
+              <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div class="dropdown-menu" role="menu">
+              <a href="#lineup" class="dropdown-item" role="menuitem">
+                <span class="dropdown-title">Aluminum Frame</span>
+                <span class="dropdown-desc">Powder-coated White, Sand, Clay &amp; Bronze</span>
+              </a>
+              <a href="#lineup" class="dropdown-item" role="menuitem">
+                <span class="dropdown-title">PVC Vinyl Frame</span>
+                <span class="dropdown-desc">Crystal-clear weather-shield enclosures</span>
+              </a>
+              <a href="#lineup" class="dropdown-item" role="menuitem">
+                <span class="dropdown-title">Commercial</span>
+                <span class="dropdown-desc">Heavy-duty wide-span coverage</span>
+              </a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="#lineup" class="nav-link">Vinyl Curtains</a></li>
+          <li class="nav-item"><a href="#video-hub" class="nav-link">DIY Installation</a></li>
+          <li class="nav-item"><a href="#guides-proof" class="nav-link">Gallery</a></li>
+          <li class="nav-item"><a href="#guides-proof" class="nav-link">Reviews</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn cart-btn" id="cart-toggle" aria-label="Open shopping cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 01-8 0" />
+          </svg>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+        <a href="#lineup" class="pill-btn pill-accent hide-mobile">
+          <span>Shop Screens</span>
+          <span class="pill-circle" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </span>
+        </a>
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
+    <nav class="mobile-drawer-panel" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-header">
+        <span class="logo-wordmark">ZIP-ROLL</span>
+        <button class="icon-btn" id="mobile-drawer-close" aria-label="Close menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="#lineup" class="mobile-nav-link">Retractable Screens</a></li>
+        <li><a href="#lineup" class="mobile-nav-link sub">Aluminum Frame</a></li>
+        <li><a href="#lineup" class="mobile-nav-link sub">PVC Vinyl Frame</a></li>
+        <li><a href="#lineup" class="mobile-nav-link sub">Commercial</a></li>
+        <li><a href="#lineup" class="mobile-nav-link">Vinyl Curtains</a></li>
+        <li><a href="#video-hub" class="mobile-nav-link">DIY Installation</a></li>
+        <li><a href="#guides-proof" class="mobile-nav-link">Gallery</a></li>
+        <li><a href="#guides-proof" class="mobile-nav-link">Reviews</a></li>
+      </ul>
+      <div class="mobile-drawer-footer">
+        <a href="#lineup" class="pill-btn pill-accent pill-full">
+          <span>Shop Screens</span>
+          <span class="pill-circle" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <!-- 1. Full-Bleed Architectural Hero (with Floating Spec Card) -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-frame">
+          <img
+            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85"
+            alt="Sunlit modern home patio and pergola fitted with sleek retractable screens"
+            class="hero-bg-img"
+          />
+          <div class="hero-scrim"></div>
+
+          <div class="hero-top-meta">
+            <span class="glass-pill-tag">Francis Zip Roll Screen &bull; Also Trusted &amp; Sold on Etsy</span>
+            <span class="hero-top-right">Fort Loramie, Ohio</span>
+          </div>
+
+          <div class="hero-bottom-grid">
+            <div class="hero-copy">
+              <h1 class="hero-title">Shaping Outdoor Spaces.<br />Built for Every Season.</h1>
+              <p class="hero-subtitle">
+                Custom-sized, DIY-friendly retractable screens and clear vinyl curtains shipped nationwide from Fort Loramie, Ohio.
+              </p>
+              <div class="hero-cta-row">
+                <a href="#lineup" class="pill-btn pill-accent">
+                  <span>Build &amp; Order Online</span>
+                  <span class="pill-circle" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path d="M5 12h14M13 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </a>
+                <button class="pill-btn pill-glass" id="hero-demo-btn">
+                  <span>&#9654; Watch 15s AI Demo</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-spec-card">
+              <div class="spec-row">
+                <span class="spec-label">Origin</span>
+                <span class="spec-value">Fort Loramie, OH</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Shipping</span>
+                <span class="spec-value">All 50 States</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Install</span>
+                <span class="spec-value">DIY Video Guided</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Asymmetric Brand Intro + 2-Card Hardware Visuals -->
+    <section class="section section-light" id="intro">
+      <div class="container">
+        <div class="intro-grid">
+          <div class="intro-left">
+            <h2 class="display-heading">
+              Protection is more than a screen. It's how you enjoy your home.
+            </h2>
+          </div>
+          <div class="intro-right">
+            <p class="editorial-copy">
+              Every Francis Zip Roll system is custom-cut to your exact opening, pairing powder-coated architectural tracks with breathable insect mesh or crystal-clear 20-mil PVC vinyl. Block harsh sun, wind, and bugs without ever losing your view.
+            </p>
+            <a href="#lineup" class="pill-btn pill-dark">
+              <span>Explore Products</span>
+              <span class="pill-circle" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="asymmetric-media-grid">
+          <div class="media-card-wide">
+            <img
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80"
+              alt="Modern garage and patio enclosure"
+            />
+          </div>
+          <div class="media-card-narrow">
+            <div class="narrow-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+                alt="Outdoor patio retractable screen installation with powder-coated aluminum track"
+              />
+            </div>
+            <div class="hardware-caption">
+              <div class="hardware-caption-top">
+                <span class="hardware-title">Powder-Coated Aluminum Track</span>
+                <div class="swatch-group" role="radiogroup" aria-label="Frame finish swatches">
+                  <button class="swatch-dot" data-color="White" style="background:#FFFFFF; border-color:#CBD5E1;" title="White" aria-label="White"></button>
+                  <button class="swatch-dot" data-color="Sand" style="background:#D8CFC2;" title="Sand" aria-label="Sand"></button>
+                  <button class="swatch-dot" data-color="Clay" style="background:#A88B73;" title="Clay" aria-label="Clay"></button>
+                  <button class="swatch-dot active" data-color="Bronze" style="background:#3E342F;" title="Bronze" aria-label="Bronze"></button>
+                </div>
+              </div>
+              <p class="hardware-sub">4 architectural finishes: White, Sand, Clay &amp; Bronze (<span id="intro-swatch-name">Bronze</span> selected).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Dark Contrast Video & Guide Hub -->
+    <section class="section section-dark" id="video-hub">
+      <div class="container">
+        <div class="dark-header">
+          <h2 class="display-heading text-white">Installation with a story to tell.</h2>
+          <p class="dark-subtext">
+            Skip the expensive contractors. Our consolidated video walkthroughs and quick-hitter reels show you every step from unboxing to smooth zip-roll tension.
+          </p>
+        </div>
+
+        <!-- Featured Horizontal Spotlight Card -->
+        <div class="spotlight-card">
+          <button class="spotlight-media video-trigger"
+            data-video-title="Master DIY Installation Guide"
+            data-video-duration="6:40"
+            data-video-desc="Complete walkthrough covering 1. Track Alignment, 2. Bracket Mounting, and 3. Screen Tension & Smooth Tracking.">
+            <img
+              src="https://images.unsplash.com/photo-1581578731548-c6464?auto=format&fit=crop&w=1000&q=80"
+              onerror="this.src='https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80'"
+              alt="Homeowner installing a retractable screen outside a modern home"
+            />
+            <span class="spotlight-play-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </span>
+            <span class="spotlight-tag">Master DIY Installation Guide</span>
+          </button>
+
+          <div class="spotlight-content">
+            <span class="accent-label">Featured Walkthrough</span>
+            <h3>Consolidated Step-by-Step Guide</h3>
+            <p>
+              Learn how to plumb and align your side tracks, mount the top roller housing brackets, and dial in smooth zip-roll screen tension in a single afternoon.
+            </p>
+            <button class="pill-btn pill-accent video-trigger"
+              data-video-title="Consolidated Step-by-Step Guide"
+              data-video-duration="6:40"
+              data-video-desc="Complete walkthrough covering 1. Track Alignment, 2. Bracket Mounting, and 3. Screen Tension & Smooth Tracking.">
+              <span>Watch Full Guide</span>
+              <span class="pill-circle" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Vertical Quick Hitter Video Cards -->
+        <div class="quick-hitter-grid">
+          <button class="qh-card video-trigger"
+            data-video-title="Smooth Zip-Roll Tracking"
+            data-video-duration="0:15"
+            data-video-desc="Precision-extruded side channels keep the screen locked in place and gliding effortlessly.">
+            <img src="https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=700&q=80" alt="Smooth Zip-Roll Tracking" />
+            <div class="qh-overlay">
+              <span class="qh-time">0:15</span>
+              <span class="qh-title">Smooth Zip-Roll Tracking</span>
+            </div>
+          </button>
+
+          <button class="qh-card video-trigger"
+            data-video-title="Wind &amp; Rain Weather Shield"
+            data-video-duration="0:15"
+            data-video-desc="20-mil crystal-clear PVC vinyl blocks driving rain and gusty winds while keeping your patio bright.">
+            <img src="https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=700&q=80" alt="Wind and Rain Weather Shield" />
+            <div class="qh-overlay">
+              <span class="qh-time">0:15</span>
+              <span class="qh-title">Wind &amp; Rain Weather Shield</span>
+            </div>
+          </button>
+
+          <button class="qh-card video-trigger"
+            data-video-title="Open Garage to Bug-Free Lounge"
+            data-video-duration="0:15"
+            data-video-desc="Convert a standard two-car garage into a breezy, bug-free hangout space in seconds.">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80" alt="Open Garage to Bug-Free Lounge" />
+            <div class="qh-overlay">
+              <span class="qh-time">0:15</span>
+              <span class="qh-title">Open Garage to Bug-Free Lounge</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 4-Column Use-Case Cards -->
+    <section class="section section-light" id="use-cases">
+      <div class="container">
+        <div class="section-top-bar">
+          <h2 class="display-heading">Thoughtful design.<br />Lasting comfort.</h2>
+          <a href="#lineup" class="pill-btn pill-dark">
+            <span>View All Setups</span>
+            <span class="pill-circle" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="four-col-grid">
+          <article class="gray-card">
+            <h3>Patios &amp; Pergolas</h3>
+            <p>Shade and bug-free evening relaxation without blocking your backyard breeze.</p>
+          </article>
+          <article class="gray-card">
+            <h3>Garages</h3>
+            <p>Turn your garage into a breezy workshop, home gym, or weekend lounge.</p>
+          </article>
+          <article class="gray-card">
+            <h3>Porches &amp; Decks</h3>
+            <p>Block cold wind, driving rain, and harsh UV rays across all four seasons.</p>
+          </article>
+          <article class="gray-card">
+            <h3>Gazebos &amp; Commercial</h3>
+            <p>Heavy-duty wide-span enclosures built for oversized openings and patios.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Centered Mission Statement + 4 Stat Cards -->
+    <section class="section section-warm-band">
+      <div class="container">
+        <div class="mission-block">
+          <h2 class="mission-statement">
+            At Zip-Roll, we build custom retractable screens and vinyl curtains engineered for effortless DIY installation — shipped directly to homeowners nationwide.
+          </h2>
+          <a href="#lineup" class="pill-btn pill-dark">
+            <span>Order Custom Size</span>
+            <span class="pill-circle" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="four-col-grid">
+          <div class="stat-card">
+            <span class="stat-num">04</span>
+            <span class="stat-label">Frame Colors (White, Sand, Clay, Bronze)</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">50</span>
+            <span class="stat-label">States Shipped Nationwide from Ohio</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">15m</span>
+            <span class="stat-label">Quick-Hitter Video Walkthroughs</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">5&#9733;</span>
+            <span class="stat-label">Rated on Etsy &amp; Direct Store</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 3-Card Product Lineup (Center Highlight Card) -->
+    <section class="section section-light" id="lineup">
+      <div class="container">
+        <div class="section-header-left">
+          <h2 class="display-heading">Clear pricing. Easy ordering.</h2>
+          <p class="editorial-copy">Custom-cut to your exact width and height. Select your system below to configure and add to your order.</p>
+        </div>
+
+        <div class="three-col-grid">
+          <!-- Card 1 -->
+          <article class="lineup-card" data-product="Aluminum Frame Screen" data-price="389">
+            <div>
+              <span class="lineup-tag">From $389 &bull; Custom Sizing</span>
+              <h3>Aluminum Frame Screens</h3>
+              <p>Sleek retractable mesh screens with powder-coated side tracks in 4 architectural finishes.</p>
+              <div class="lineup-swatches">
+                <button class="swatch-dot" data-color="White" style="background:#FFFFFF; border-color:#CBD5E1;" aria-label="White"></button>
+                <button class="swatch-dot" data-color="Sand" style="background:#D8CFC2;" aria-label="Sand"></button>
+                <button class="swatch-dot" data-color="Clay" style="background:#A88B73;" aria-label="Clay"></button>
+                <button class="swatch-dot active" data-color="Bronze" style="background:#3E342F;" aria-label="Bronze"></button>
+              </div>
+            </div>
+            <button class="pill-btn pill-dark add-to-cart-btn">
+              <span>Configure &amp; Buy</span>
+              <span class="pill-circle" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </span>
+            </button>
+          </article>
+
+          <!-- Card 2 (Vibrant Accent Highlight Card) -->
+          <article class="lineup-card lineup-card-accent" data-product="PVC Vinyl Weather Curtain" data-price="279">
+            <div>
+              <span class="lineup-tag tag-light">Most Popular &bull; From $279</span>
+              <h3>PVC Vinyl Weather Curtains</h3>
+              <p>Crystal-clear 20-mil enclosures engineered to block wind, rain, and winter chill while preserving your view.</p>
+            </div>
+            <button class="pill-btn pill-white-on-accent add-to-cart-btn">
+              <span>Configure &amp; Buy</span>
+              <span class="pill-circle-dark" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </span>
+            </button>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="lineup-card" data-product="Commercial & Fixed Screen" data-price="549">
+            <div>
+              <span class="lineup-tag">Wide Spans &bull; From $549</span>
+              <h3>Commercial &amp; Fixed Screens</h3>
+              <p>Large-opening architectural solutions for restaurant patios, multi-bay garages, and wide decks.</p>
+            </div>
+            <button class="pill-btn pill-dark add-to-cart-btn">
+              <span>Get Custom Quote</span>
+              <span class="pill-circle" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 3-Column DIY Guides & Customer Proof -->
+    <section class="section section-light" id="guides-proof">
+      <div class="container">
+        <div class="section-header-left">
+          <span class="etsy-trust-badge">&#9733; Also Trusted &amp; Sold on Etsy &bull; 5.0 Rated</span>
+          <h2 class="display-heading">A closer look at how it works.</h2>
+        </div>
+
+        <div class="three-col-grid">
+          <article class="editorial-card">
+            <div class="editorial-img-wrap">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Aluminum Frame Installation PDF and Video Walkthrough" />
+            </div>
+            <h3>Aluminum Frame Installation PDF &amp; Video Walkthrough</h3>
+            <p>Illustrated measuring, track alignment, and spring tensioning instructions for a one-afternoon DIY install.</p>
+            <a href="#video-hub" class="text-action download-toast-trigger" data-doc="Aluminum Frame PDF Guide">Download PDF Guide &rarr;</a>
+          </article>
+
+          <article class="editorial-card">
+            <div class="editorial-img-wrap">
+              <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80" alt="PVC Vinyl Frame Installation PDF and Video Walkthrough" />
+            </div>
+            <h3>PVC Vinyl Frame Installation PDF &amp; Video Walkthrough</h3>
+            <p>Step-by-step cold-weather installation, zip-roll sealing, and seasonal care for clear vinyl curtains.</p>
+            <a href="#video-hub" class="text-action download-toast-trigger" data-doc="PVC Vinyl Frame PDF Guide">Download PDF Guide &rarr;</a>
+          </article>
+
+          <article class="editorial-card">
+            <div class="editorial-img-wrap">
+              <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Verified Homeowner and Etsy Buyer Reviews" />
+            </div>
+            <h3>Verified Homeowner &amp; Etsy Buyer Reviews</h3>
+            <p>“Ordered two 12-ft bronze screens for our Tennessee porch. Arrived from Ohio packed like a tank and installed in 3 hours.” — Mark H.</p>
+            <a href="#lineup" class="text-action">Read 5-Star Reviews &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Vibrant Full-Width Rounded CTA Banner -->
+    <section class="section section-light cta-section">
+      <div class="container">
+        <div class="coral-cta-banner">
+          <h2>Ready to upgrade your patio or garage?</h2>
+          <p>Custom-built in Fort Loramie, Ohio and shipped ready for effortless DIY installation.</p>
+          <a href="#lineup" class="pill-btn pill-dark">
+            <span>Start Your Order</span>
+            <span class="pill-circle" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark #141413 Footer with Oversized Cropped Wordmark -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="footer-brand">Francis Zip Roll Screen</span>
+          <p class="footer-desc">
+            Custom DIY retractable screens and clear PVC vinyl curtains engineered for lasting outdoor comfort.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="#lineup">Aluminum Frame Screens</a></li>
+            <li><a href="#lineup">PVC Vinyl Weather Curtains</a></li>
+            <li><a href="#lineup">Commercial &amp; Fixed Screens</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Installation</h4>
+          <ul>
+            <li><a href="#video-hub">Master DIY Video Guide</a></li>
+            <li><a href="#guides-proof">Aluminum Frame PDF</a></li>
+            <li><a href="#guides-proof">PVC Vinyl Frame PDF</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Fort Loramie, OH</h4>
+          <ul>
+            <li><span>Fort Loramie, Ohio 45845</span></li>
+            <li><a href="mailto:info@zip-roll.com">info@zip-roll.com</a></li>
+            <li><a href="https://www.etsy.com" target="_blank" rel="noopener noreferrer">Official Etsy Store &rarr;</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-oversized-wrap" aria-hidden="true">
+      <span class="footer-oversized-wordmark">ZIP-ROLL</span>
+    </div>
+  </footer>
+
+  <!-- Video Preview Modal -->
+  <div class="modal" id="video-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-video-title">
+    <div class="modal-backdrop" id="video-modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-video-title">Video Preview</h3>
+        <button class="icon-btn" id="video-modal-close" aria-label="Close video modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-video-placeholder">
+          <div class="modal-play-pulse">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </div>
+          <span class="modal-duration" id="modal-video-duration">0:15</span>
+        </div>
+        <p id="modal-video-desc" class="modal-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div class="cart-drawer" id="cart-drawer" hidden role="dialog" aria-modal="true" aria-label="Shopping Cart">
+    <div class="cart-backdrop" id="cart-backdrop"></div>
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h3>Your Custom Order</h3>
+        <button class="icon-btn" id="cart-close" aria-label="Close cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="cart-items" id="cart-items">
+        <p class="cart-empty">Your cart is empty. Configure a custom screen to get started.</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Estimated Subtotal</span>
+          <strong id="cart-subtotal">$0</strong>
+        </div>
+        <button class="pill-btn pill-accent pill-full" id="checkout-btn">
+          <span>Proceed to Custom Checkout</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
