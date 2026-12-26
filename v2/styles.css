@@ -10,6 +10,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: hidden; }
 body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.55; }
 h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; }
 em { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; }
@@ -25,9 +26,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .v2-nav { display: flex; gap: 20px; font-size: 13px; font-weight: 500; color: var(--muted); }
 .v2-nav a:hover { color: var(--text); }
 .v2-header-actions { display: flex; align-items: center; gap: 10px; }
-.v2-cart-btn { padding: 7px 14px; border-radius: 999px; background: var(--warm); font-size: 12px; font-weight: 600; }
+.v2-cart-btn { padding: 7px 12px; border-radius: 999px; background: var(--warm); font-size: 12px; font-weight: 600; white-space: nowrap; }
 
-.v2-pill-dark { display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; border-radius: 999px; background: var(--dark); color: #FFF; font-size: 13px; font-weight: 600; }
+.v2-pill-dark { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border-radius: 999px; background: var(--dark); color: #FFF; font-size: 13px; font-weight: 600; white-space: nowrap; }
 .v2-pill-outline { display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--dark); font-size: 13px; font-weight: 600; }
 .v2-pill-white { display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; border-radius: 999px; background: #FFF; color: var(--dark); font-size: 13px; font-weight: 600; }
 .v2-pill-outline-white { display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.45); color: #FFF; font-size: 13px; font-weight: 600; }
@@ -145,7 +146,14 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .v2-nav { display: none; }
 }
 @media (max-width: 768px) {
-  .v2-hero-top, .v2-asym-grid, .v2-materials-grid, .v2-shop-grid, .v2-process-grid, .v2-video-grid, .v2-reviews-grid, .v2-footer-grid { grid-template-columns: 1fr; }
-  .v2-floating-card { position: static; margin: 16px; max-width: none; }
+  .v2-header-inner { gap: 8px; }
+  .official-logo-img { height: 22px; }
+  .v2-cart-btn, .v2-pill-dark { padding: 7px 12px; font-size: 12px; }
+  .v2-hero { padding: 24px 0 36px; }
+  .v2-section { padding: 44px 0; }
+  .v2-hero-top, .v2-asym-grid, .v2-materials-grid, .v2-shop-grid, .v2-process-grid, .v2-video-grid, .v2-reviews-grid, .v2-footer-grid { grid-template-columns: 1fr; gap: 20px; }
+  .v2-floating-card { position: static; margin: 12px 0 0; max-width: none; }
   .v2-hero-stage { height: auto; }
+  .v2-hero-stage-img { height: 240px; border-radius: var(--radius); }
+  .modal-dialog { max-height: 90vh; overflow-y: auto; }
 }

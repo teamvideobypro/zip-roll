@@ -11,8 +11,8 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.55; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.55; overflow-x: hidden; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; }
@@ -136,6 +136,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 @media (max-width: 900px) {
   .v3-nav-left, .hide-mobile { display: none; }
+  .v3-section { padding: 44px 0; }
+  .v3-hero { padding: 32px 0 28px; }
   .v3-two-photo-grid, .v3-stats-grid, .v3-2x2-grid, .v3-3col-cards, .v3-spotlight-split, .v3-2col-quotes, .v3-footer-grid { grid-template-columns: 1fr; }
-  .v3-oval-hero-wrap { border-radius: 28px; }
+  .v3-oval-hero-wrap { border-radius: 20px; }
+  .v3-spotlight-left { padding: 28px 20px; }
+  .modal-dialog { max-height: 90vh; overflow-y: auto; }
 }
