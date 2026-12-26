@@ -95,7 +95,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const videoModalClose = document.getElementById('video-modal-close');
   const videoModalBackdrop = document.getElementById('video-modal-backdrop');
   const LOCAL_AI_DEMO = 'assets/zip-roll-ai-demo.mp4';
-  const YOUTUBE_INSTALL_EMBED = 'https://www.youtube.com/embed/OQCrRT1BZVk?autoplay=1';
 
   const openVideoModal = (title, _duration, desc, mode = 'mp4') => {
     videoModalTitle.textContent = title;
@@ -105,10 +104,6 @@ document.addEventListener('DOMContentLoaded', () => {
       localVideo.src = LOCAL_AI_DEMO;
       localVideo.style.display = 'block';
       localVideo.play().catch(() => {});
-    } else if (mode === 'youtube' && vimeoIframe) {
-      if (localVideo) { localVideo.pause(); localVideo.src = ''; localVideo.style.display = 'none'; }
-      vimeoIframe.style.display = 'block';
-      vimeoIframe.src = YOUTUBE_INSTALL_EMBED;
     } else {
       if (localVideo) { localVideo.pause(); localVideo.src = ''; localVideo.style.display = 'none'; }
       if (vimeoIframe) { vimeoIframe.src = ''; vimeoIframe.style.display = 'none'; }
