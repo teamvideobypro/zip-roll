@@ -212,7 +212,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       configProductName.textContent = name;
       configProductPrice.textContent = `From $${activeConfigPrice}`;
-      configColorSelect.value = color;
+      if (name.includes('PVC Vinyl Frame')) {
+        configColorSelect.innerHTML = '<option value="White" selected>White Only</option>';
+      } else {
+        configColorSelect.innerHTML = '<option value="White">White</option><option value="Sand">Sand</option><option value="Clay">Clay</option><option value="Bronze">Bronze</option>';
+        configColorSelect.value = color;
+      }
       configModal.removeAttribute('hidden');
     });
   });
@@ -241,7 +246,13 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast('Add a custom screen to your cart first.');
       return;
     }
-    showToast('Proceeding to custom measurement checkout...');
+    cartItemsEl.innerHTML = `
+      <div style="padding:16px;background:#F4F4F2;border-radius:10px;font-size:14px;">
+        <strong>Demo Checkout Ready</strong>
+        <p style="margin-top:6px;color:#5C5C58;">Your custom order (${cart.length} item${cart.length > 1 ? 's' : ''}, ${cartSubtotalEl.textContent}) is ready. Call <strong>937.738.4040</strong> to finalize measurements.</p>
+      </div>
+    `;
+    showToast('Demo checkout summary displayed.');
   });
 
   document.querySelectorAll('.download-toast-trigger').forEach((link) => {

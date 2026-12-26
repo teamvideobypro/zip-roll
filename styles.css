@@ -3,8 +3,8 @@
   --bg-warm: #F4F4F2;
   --bg-dark: #141413;
   --bg-dark-card: #1E1E1C;
-  --accent: #F04E23;
-  --accent-hover: #D94118;
+  --accent: #C8102E;
+  --accent-hover: #A50D25;
   --text-dark: #141413;
   --text-muted: #5C5C58;
   --text-light: #FFFFFF;
@@ -1674,7 +1674,7 @@ button {
 }
 
 @media (max-width: 768px) {
-  .main-nav, .hide-mobile {
+  .main-nav, .hide-mobile, .hero-top-right {
     display: none;
   }
   .mobile-menu-btn {
