@@ -89,19 +89,21 @@ document.addEventListener('DOMContentLoaded', () => {
   // 4. Video Preview Modal (Hero Demo + Spotlight + Quick Hitters)
   const videoModal = document.getElementById('video-modal');
   const videoModalTitle = document.getElementById('modal-video-title');
-  const videoModalDuration = document.getElementById('modal-video-duration');
   const videoModalDesc = document.getElementById('modal-video-desc');
+  const vimeoIframe = document.getElementById('vimeo-preview-iframe');
   const videoModalClose = document.getElementById('video-modal-close');
   const videoModalBackdrop = document.getElementById('video-modal-backdrop');
+  const VIMEO_EMBED_URL = 'https://player.vimeo.com/video/1258012723';
 
-  const openVideoModal = (title, duration, desc) => {
+  const openVideoModal = (title, _duration, desc) => {
     videoModalTitle.textContent = title;
-    videoModalDuration.textContent = duration;
     videoModalDesc.textContent = desc;
+    if (vimeoIframe) vimeoIframe.src = VIMEO_EMBED_URL;
     videoModal.removeAttribute('hidden');
   };
 
   const closeVideoModal = () => {
+    if (vimeoIframe) vimeoIframe.src = '';
     videoModal.setAttribute('hidden', '');
   };
 
