@@ -1676,7 +1676,7 @@ button {
 }
 
 @media (max-width: 768px) {
-  .main-nav, .hide-mobile, .hero-top-right {
+  .main-nav, .hide-mobile, .hero-top-right, .utility-bar {
     display: none;
   }
   .mobile-menu-btn {
