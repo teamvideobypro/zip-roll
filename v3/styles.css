@@ -16,7 +16,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-ser
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; }
-.container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.container { max-width: 1440px; margin: 0 auto; padding: 0 20px; }
 
 /* Framer-style smooth reveal & hover transitions */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -42,7 +42,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .v3-hero-title { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(42px, 5.5vw, 72px); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 18px; }
 .v3-hero-sub { max-width: 620px; font-size: 15px; color: var(--muted); margin-bottom: 24px; }
 .v3-hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 36px; }
-.v3-oval-hero-wrap { width: 100%; max-width: 960px; border-radius: 140px; overflow: hidden; aspect-ratio: 16 / 8.5; box-shadow: 0 24px 60px rgba(17,17,16,0.12); }
+.v3-oval-hero-wrap { width: 100%; max-width: 1200px; border-radius: 140px; overflow: hidden; aspect-ratio: 16 / 8.5; box-shadow: 0 24px 60px rgba(17,17,16,0.12); }
 .v3-oval-hero-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
 .v3-oval-hero-wrap:hover .v3-oval-hero-img { transform: scale(1.03); }
 
