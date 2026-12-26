@@ -18,11 +18,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const videoDesc = document.getElementById('modal-video-desc');
   const vimeoIframe = document.getElementById('vimeo-preview-iframe');
   const VIMEO_EMBED_URL = 'https://player.vimeo.com/video/1258012723';
+  const YOUTUBE_INSTALL_EMBED = 'https://www.youtube.com/embed/OQCrRT1BZVk?autoplay=1';
 
-  const openVideo = (title, desc) => {
+  const openVideo = (title, desc, embedUrl = VIMEO_EMBED_URL) => {
     videoTitle.textContent = title;
     videoDesc.textContent = desc;
-    if (vimeoIframe) vimeoIframe.src = VIMEO_EMBED_URL;
+    if (vimeoIframe) vimeoIframe.src = embedUrl;
     videoModal.removeAttribute('hidden');
   };
   const closeVideo = () => {
@@ -31,10 +32,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   document.getElementById('hero-demo-btn')?.addEventListener('click', () => {
-    openVideo('Francis ZIP-ROLL — 15s AI Demo', 'Unapproved preview of the modernized homepage video.');
+    openVideo('Francis ZIP-ROLL — 15s AI Demo', 'Unapproved preview of the modernized homepage video.', VIMEO_EMBED_URL);
   });
   document.querySelectorAll('.video-trigger').forEach((btn) => {
-    btn.addEventListener('click', () => openVideo(btn.dataset.videoTitle, btn.dataset.videoDesc));
+    btn.addEventListener('click', () => openVideo(btn.dataset.videoTitle, btn.dataset.videoDesc, YOUTUBE_INSTALL_EMBED));
   });
   document.getElementById('video-modal-close')?.addEventListener('click', closeVideo);
   document.getElementById('video-modal-backdrop')?.addEventListener('click', closeVideo);
