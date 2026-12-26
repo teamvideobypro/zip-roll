@@ -31,25 +31,35 @@ document.addEventListener('DOMContentLoaded', () => {
   const videoTitle = document.getElementById('modal-video-title');
   const videoDesc = document.getElementById('modal-video-desc');
   const vimeoIframe = document.getElementById('vimeo-preview-iframe');
-  const VIMEO_EMBED_URL = 'https://player.vimeo.com/video/1258012723';
+  const localVideo = document.getElementById('local-demo-video');
+  const LOCAL_AI_DEMO = '../assets/zip-roll-ai-demo.mp4';
   const YOUTUBE_INSTALL_EMBED = 'https://www.youtube.com/embed/OQCrRT1BZVk?autoplay=1';
 
-  const openVideo = (title, desc, embedUrl = VIMEO_EMBED_URL) => {
+  const openVideo = (title, desc, isLocalMp4 = false) => {
     videoTitle.textContent = title;
     videoDesc.textContent = desc;
-    if (vimeoIframe) vimeoIframe.src = embedUrl;
+    if (isLocalMp4 && localVideo) {
+      if (vimeoIframe) { vimeoIframe.src = ''; vimeoIframe.style.display = 'none'; }
+      localVideo.src = LOCAL_AI_DEMO;
+      localVideo.style.display = 'block';
+      localVideo.play().catch(() => {});
+    } else {
+      if (localVideo) { localVideo.pause(); localVideo.src = ''; localVideo.style.display = 'none'; }
+      if (vimeoIframe) { vimeoIframe.style.display = 'block'; vimeoIframe.src = YOUTUBE_INSTALL_EMBED; }
+    }
     videoModal.removeAttribute('hidden');
   };
   const closeVideo = () => {
     if (vimeoIframe) vimeoIframe.src = '';
+    if (localVideo) { localVideo.pause(); localVideo.src = ''; }
     videoModal.setAttribute('hidden', '');
   };
 
   document.getElementById('hero-demo-btn')?.addEventListener('click', () => {
-    openVideo('Francis ZIP-ROLL — 15s AI Demo', 'Unapproved preview of the modernized homepage video.', VIMEO_EMBED_URL);
+    openVideo('Francis ZIP-ROLL — 15s AI Demo', 'Unapproved preview of the modernized homepage video.', true);
   });
   document.querySelectorAll('.video-trigger').forEach((btn) => {
-    btn.addEventListener('click', () => openVideo(btn.dataset.videoTitle, btn.dataset.videoDesc, YOUTUBE_INSTALL_EMBED));
+    btn.addEventListener('click', () => openVideo(btn.dataset.videoTitle, btn.dataset.videoDesc, false));
   });
   document.getElementById('video-modal-close')?.addEventListener('click', closeVideo);
   document.getElementById('video-modal-backdrop')?.addEventListener('click', closeVideo);

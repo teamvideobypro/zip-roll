@@ -91,20 +91,30 @@ document.addEventListener('DOMContentLoaded', () => {
   const videoModalTitle = document.getElementById('modal-video-title');
   const videoModalDesc = document.getElementById('modal-video-desc');
   const vimeoIframe = document.getElementById('vimeo-preview-iframe');
+  const localVideo = document.getElementById('local-demo-video');
   const videoModalClose = document.getElementById('video-modal-close');
   const videoModalBackdrop = document.getElementById('video-modal-backdrop');
-  const VIMEO_EMBED_URL = 'https://player.vimeo.com/video/1258012723';
+  const LOCAL_AI_DEMO = 'assets/zip-roll-ai-demo.mp4';
   const YOUTUBE_INSTALL_EMBED = 'https://www.youtube.com/embed/OQCrRT1BZVk?autoplay=1';
 
-  const openVideoModal = (title, _duration, desc, embedUrl = VIMEO_EMBED_URL) => {
+  const openVideoModal = (title, _duration, desc, isLocalMp4 = false) => {
     videoModalTitle.textContent = title;
     videoModalDesc.textContent = desc;
-    if (vimeoIframe) vimeoIframe.src = embedUrl;
+    if (isLocalMp4 && localVideo) {
+      if (vimeoIframe) { vimeoIframe.src = ''; vimeoIframe.style.display = 'none'; }
+      localVideo.src = LOCAL_AI_DEMO;
+      localVideo.style.display = 'block';
+      localVideo.play().catch(() => {});
+    } else {
+      if (localVideo) { localVideo.pause(); localVideo.src = ''; localVideo.style.display = 'none'; }
+      if (vimeoIframe) { vimeoIframe.style.display = 'block'; vimeoIframe.src = YOUTUBE_INSTALL_EMBED; }
+    }
     videoModal.removeAttribute('hidden');
   };
 
   const closeVideoModal = () => {
     if (vimeoIframe) vimeoIframe.src = '';
+    if (localVideo) { localVideo.pause(); localVideo.src = ''; }
     videoModal.setAttribute('hidden', '');
   };
 
@@ -113,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'Francis Zip Roll — 15s AI Demo',
       '0:15',
       'See how our custom-built retractable screens glide smoothly along powder-coated aluminum tracks to enclose your patio, garage, or porch in seconds.',
-      VIMEO_EMBED_URL
+      true
     );
   });
 
@@ -123,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.dataset.videoTitle,
         btn.dataset.videoDuration,
         btn.dataset.videoDesc,
-        YOUTUBE_INSTALL_EMBED
+        false
       );
     });
   });
