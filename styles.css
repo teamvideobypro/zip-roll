@@ -378,8 +378,8 @@ button {
 }
 
 .official-logo-img {
-  width: 120px;
-  height: 120px;
+  height: 30px;
+  width: auto;
   display: block;
   object-fit: contain;
 }
@@ -1702,10 +1702,19 @@ button {
     grid-template-columns: 1fr;
     padding: 16px;
     gap: 20px;
+    min-width: 0;
+    max-width: 100%;
   }
-  .spotlight-media {
+  .spotlight-media, .spotlight-content {
     width: 100%;
     max-width: 100%;
+    min-width: 0;
+  }
+  .spotlight-actions .pill-btn {
+    white-space: normal;
+    width: 100%;
+    justify-content: space-between;
+    text-align: left;
   }
   .four-col-grid, .three-col-grid, .quick-hitter-grid, .footer-grid, .four-col-shop-grid, .comparison-grid {
     grid-template-columns: 1fr;
