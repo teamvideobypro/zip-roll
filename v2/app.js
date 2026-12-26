@@ -84,7 +84,12 @@ document.addEventListener('DOMContentLoaded', () => {
       activePrice = Number(card.dataset.price);
       configPrice.textContent = `From $${activePrice}`;
       const activeDot = card.querySelector('.swatch-dot.active');
-      if (activeDot) configColor.value = activeDot.dataset.color;
+      if (configName.textContent.includes('PVC Vinyl Frame')) {
+        configColor.innerHTML = '<option value="White" selected>White Only</option>';
+      } else {
+        configColor.innerHTML = '<option value="White">White</option><option value="Sand">Sand</option><option value="Clay">Clay</option><option value="Bronze">Bronze</option>';
+        if (activeDot) configColor.value = activeDot.dataset.color;
+      }
       configModal.removeAttribute('hidden');
     });
   });
@@ -110,4 +115,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('cart-toggle')?.addEventListener('click', () => cartDrawer.removeAttribute('hidden'));
   document.getElementById('cart-close')?.addEventListener('click', () => cartDrawer.setAttribute('hidden', ''));
   document.getElementById('cart-backdrop')?.addEventListener('click', () => cartDrawer.setAttribute('hidden', ''));
+  document.getElementById('checkout-btn')?.addEventListener('click', () => {
+    if (!cart.length) { showToast('Add a custom screen to your cart first.'); return; }
+    cartItems.innerHTML = `<div style="padding:14px;background:#F5F3EF;border-radius:8px;font-size:13px;"><strong>Demo Checkout Ready</strong><p style="margin-top:6px;color:#5C5C58;">Your custom order (${cart.length} item${cart.length > 1 ? 's' : ''}, ${cartSubtotal.textContent}) is ready. Call <strong>937.738.4040</strong> to finalize.</p></div>`;
+    showToast('Demo checkout summary displayed.');
+  });
 });
