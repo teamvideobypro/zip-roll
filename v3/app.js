@@ -32,9 +32,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const videoDesc = document.getElementById('modal-video-desc');
   const vimeoIframe = document.getElementById('vimeo-preview-iframe');
   const localVideo = document.getElementById('local-demo-video');
+  const modalPdfBox = document.getElementById('modal-pdf-box');
+  const modalPdfLink = document.getElementById('modal-pdf-link');
   const LOCAL_AI_DEMO = '../assets/zip-roll-ai-demo.mp4';
+  const YOUTUBE_INSTALL_EMBED = 'https://www.youtube.com/embed/OQCrRT1BZVk?autoplay=1';
 
-  const openVideo = (title, desc, mode = 'mp4') => {
+  const openVideo = (title, desc, mode = 'mp4', pdfUrl = '') => {
     videoTitle.textContent = title;
     videoDesc.textContent = desc;
     if (mode === 'mp4' && localVideo) {
@@ -42,9 +45,19 @@ document.addEventListener('DOMContentLoaded', () => {
       localVideo.src = LOCAL_AI_DEMO;
       localVideo.style.display = 'block';
       localVideo.play().catch(() => {});
+      if (modalPdfBox) modalPdfBox.style.display = 'none';
+    } else if (mode === 'youtube' && vimeoIframe) {
+      if (localVideo) { localVideo.pause(); localVideo.src = ''; localVideo.style.display = 'none'; }
+      vimeoIframe.style.display = 'block';
+      vimeoIframe.src = YOUTUBE_INSTALL_EMBED;
+      if (modalPdfBox && modalPdfLink && pdfUrl) {
+        modalPdfLink.href = pdfUrl;
+        modalPdfBox.style.display = 'block';
+      }
     } else {
       if (localVideo) { localVideo.pause(); localVideo.src = ''; localVideo.style.display = 'none'; }
       if (vimeoIframe) { vimeoIframe.src = ''; vimeoIframe.style.display = 'none'; }
+      if (modalPdfBox) modalPdfBox.style.display = 'none';
     }
     videoModal.removeAttribute('hidden');
   };
@@ -58,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
     openVideo('Francis ZIP-ROLL — 15s AI Demo', 'Unapproved preview of the modernized homepage video.', 'mp4');
   });
   document.querySelectorAll('.video-trigger').forEach((btn) => {
-    btn.addEventListener('click', () => openVideo(btn.dataset.videoTitle, btn.dataset.videoDesc, btn.dataset.videoType || 'coming'));
+    btn.addEventListener('click', () => openVideo(btn.dataset.videoTitle, btn.dataset.videoDesc, btn.dataset.videoType || 'youtube', btn.dataset.pdf || '../assets/zip-roll-installation-instructions.pdf'));
   });
   document.getElementById('video-modal-close')?.addEventListener('click', closeVideo);
   document.getElementById('video-modal-backdrop')?.addEventListener('click', closeVideo);

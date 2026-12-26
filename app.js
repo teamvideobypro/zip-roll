@@ -92,11 +92,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const videoModalDesc = document.getElementById('modal-video-desc');
   const vimeoIframe = document.getElementById('vimeo-preview-iframe');
   const localVideo = document.getElementById('local-demo-video');
+  const modalPdfBox = document.getElementById('modal-pdf-box');
+  const modalPdfLink = document.getElementById('modal-pdf-link');
   const videoModalClose = document.getElementById('video-modal-close');
   const videoModalBackdrop = document.getElementById('video-modal-backdrop');
   const LOCAL_AI_DEMO = 'assets/zip-roll-ai-demo.mp4';
+  const YOUTUBE_INSTALL_EMBED = 'https://www.youtube.com/embed/OQCrRT1BZVk?autoplay=1';
 
-  const openVideoModal = (title, _duration, desc, mode = 'mp4') => {
+  const openVideoModal = (title, _duration, desc, mode = 'mp4', pdfUrl = '') => {
     videoModalTitle.textContent = title;
     videoModalDesc.textContent = desc;
     if (mode === 'mp4' && localVideo) {
@@ -104,9 +107,19 @@ document.addEventListener('DOMContentLoaded', () => {
       localVideo.src = LOCAL_AI_DEMO;
       localVideo.style.display = 'block';
       localVideo.play().catch(() => {});
+      if (modalPdfBox) modalPdfBox.style.display = 'none';
+    } else if (mode === 'youtube' && vimeoIframe) {
+      if (localVideo) { localVideo.pause(); localVideo.src = ''; localVideo.style.display = 'none'; }
+      vimeoIframe.style.display = 'block';
+      vimeoIframe.src = YOUTUBE_INSTALL_EMBED;
+      if (modalPdfBox && modalPdfLink && pdfUrl) {
+        modalPdfLink.href = pdfUrl;
+        modalPdfBox.style.display = 'block';
+      }
     } else {
       if (localVideo) { localVideo.pause(); localVideo.src = ''; localVideo.style.display = 'none'; }
       if (vimeoIframe) { vimeoIframe.src = ''; vimeoIframe.style.display = 'none'; }
+      if (modalPdfBox) modalPdfBox.style.display = 'none';
     }
     videoModal.removeAttribute('hidden');
   };
@@ -132,7 +145,8 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.dataset.videoTitle,
         btn.dataset.videoDuration,
         btn.dataset.videoDesc,
-        btn.dataset.videoType || 'coming'
+        btn.dataset.videoType || 'youtube',
+        btn.dataset.pdf || 'assets/zip-roll-installation-instructions.pdf'
       );
     });
   });
