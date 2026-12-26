@@ -97,17 +97,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const LOCAL_AI_DEMO = 'assets/zip-roll-ai-demo.mp4';
   const YOUTUBE_INSTALL_EMBED = 'https://www.youtube.com/embed/OQCrRT1BZVk?autoplay=1';
 
-  const openVideoModal = (title, _duration, desc, isLocalMp4 = false) => {
+  const openVideoModal = (title, _duration, desc, mode = 'mp4') => {
     videoModalTitle.textContent = title;
     videoModalDesc.textContent = desc;
-    if (isLocalMp4 && localVideo) {
+    if (mode === 'mp4' && localVideo) {
       if (vimeoIframe) { vimeoIframe.src = ''; vimeoIframe.style.display = 'none'; }
       localVideo.src = LOCAL_AI_DEMO;
       localVideo.style.display = 'block';
       localVideo.play().catch(() => {});
+    } else if (mode === 'youtube' && vimeoIframe) {
+      if (localVideo) { localVideo.pause(); localVideo.src = ''; localVideo.style.display = 'none'; }
+      vimeoIframe.style.display = 'block';
+      vimeoIframe.src = YOUTUBE_INSTALL_EMBED;
     } else {
       if (localVideo) { localVideo.pause(); localVideo.src = ''; localVideo.style.display = 'none'; }
-      if (vimeoIframe) { vimeoIframe.style.display = 'block'; vimeoIframe.src = YOUTUBE_INSTALL_EMBED; }
+      if (vimeoIframe) { vimeoIframe.src = ''; vimeoIframe.style.display = 'none'; }
     }
     videoModal.removeAttribute('hidden');
   };
@@ -123,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'Francis Zip Roll — 15s AI Demo',
       '0:15',
       'See how our custom-built retractable screens glide smoothly along powder-coated aluminum tracks to enclose your patio, garage, or porch in seconds.',
-      true
+      'mp4'
     );
   });
 
@@ -133,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.dataset.videoTitle,
         btn.dataset.videoDuration,
         btn.dataset.videoDesc,
-        false
+        btn.dataset.videoType || 'coming'
       );
     });
   });

@@ -21,17 +21,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const LOCAL_AI_DEMO = '../assets/zip-roll-ai-demo.mp4';
   const YOUTUBE_INSTALL_EMBED = 'https://www.youtube.com/embed/OQCrRT1BZVk?autoplay=1';
 
-  const openVideo = (title, desc, isLocalMp4 = false) => {
+  const openVideo = (title, desc, mode = 'mp4') => {
     videoTitle.textContent = title;
     videoDesc.textContent = desc;
-    if (isLocalMp4 && localVideo) {
+    if (mode === 'mp4' && localVideo) {
       if (vimeoIframe) { vimeoIframe.src = ''; vimeoIframe.style.display = 'none'; }
       localVideo.src = LOCAL_AI_DEMO;
       localVideo.style.display = 'block';
       localVideo.play().catch(() => {});
+    } else if (mode === 'youtube' && vimeoIframe) {
+      if (localVideo) { localVideo.pause(); localVideo.src = ''; localVideo.style.display = 'none'; }
+      vimeoIframe.style.display = 'block';
+      vimeoIframe.src = YOUTUBE_INSTALL_EMBED;
     } else {
       if (localVideo) { localVideo.pause(); localVideo.src = ''; localVideo.style.display = 'none'; }
-      if (vimeoIframe) { vimeoIframe.style.display = 'block'; vimeoIframe.src = YOUTUBE_INSTALL_EMBED; }
+      if (vimeoIframe) { vimeoIframe.src = ''; vimeoIframe.style.display = 'none'; }
     }
     videoModal.removeAttribute('hidden');
   };
@@ -42,10 +46,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   document.getElementById('hero-demo-btn')?.addEventListener('click', () => {
-    openVideo('Francis ZIP-ROLL — 15s AI Demo', 'Unapproved preview of the modernized homepage video.', true);
+    openVideo('Francis ZIP-ROLL — 15s AI Demo', 'Unapproved preview of the modernized homepage video.', 'mp4');
   });
   document.querySelectorAll('.video-trigger').forEach((btn) => {
-    btn.addEventListener('click', () => openVideo(btn.dataset.videoTitle, btn.dataset.videoDesc, false));
+    btn.addEventListener('click', () => openVideo(btn.dataset.videoTitle, btn.dataset.videoDesc, btn.dataset.videoType || 'coming'));
   });
   document.getElementById('video-modal-close')?.addEventListener('click', closeVideo);
   document.getElementById('video-modal-backdrop')?.addEventListener('click', closeVideo);
