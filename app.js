@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const LOCAL_AI_DEMO = 'assets/zip-roll-ai-demo.mp4';
   const YOUTUBE_INSTALL_EMBED = 'https://www.youtube.com/embed/OQCrRT1BZVk?autoplay=1';
 
-  const openVideoModal = (title, _duration, desc, mode = 'mp4', pdfUrl = '') => {
+  const openVideoModal = (title, _duration, desc, mode = 'mp4', pdfUrl = '', videoUrl = YOUTUBE_INSTALL_EMBED) => {
     videoModalTitle.textContent = title;
     videoModalDesc.textContent = desc;
     if (mode === 'mp4' && localVideo) {
@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (mode === 'youtube' && vimeoIframe) {
       if (localVideo) { localVideo.pause(); localVideo.src = ''; localVideo.style.display = 'none'; }
       vimeoIframe.style.display = 'block';
-      vimeoIframe.src = YOUTUBE_INSTALL_EMBED;
+      vimeoIframe.src = videoUrl;
       if (modalPdfBox && modalPdfLink && pdfUrl) {
         modalPdfLink.href = pdfUrl;
         modalPdfBox.style.display = 'block';
@@ -146,7 +146,8 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.dataset.videoDuration,
         btn.dataset.videoDesc,
         btn.dataset.videoType || 'youtube',
-        btn.dataset.pdf || 'assets/zip-roll-installation-instructions.pdf'
+        btn.dataset.pdf || 'assets/zip-roll-installation-instructions.pdf',
+        btn.dataset.videoUrl || YOUTUBE_INSTALL_EMBED
       );
     });
   });
