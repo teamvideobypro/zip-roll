@@ -1,0 +1,113 @@
+document.addEventListener('DOMContentLoaded', () => {
+  // Swatches
+  document.querySelectorAll('.ecom-card').forEach((card) => {
+    const dots = card.querySelectorAll('.swatch-dot');
+    const finish = card.querySelector('.selected-finish');
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        dots.forEach((d) => d.classList.remove('active'));
+        dot.classList.add('active');
+        if (finish) finish.textContent = dot.dataset.color;
+      });
+    });
+  });
+
+  // Video Modal (Unapproved Preview)
+  const videoModal = document.getElementById('video-modal');
+  const videoTitle = document.getElementById('modal-video-title');
+  const videoDesc = document.getElementById('modal-video-desc');
+  const vimeoIframe = document.getElementById('vimeo-preview-iframe');
+  const VIMEO_EMBED_URL = 'https://player.vimeo.com/video/1258012723';
+
+  const openVideo = (title, desc) => {
+    videoTitle.textContent = title;
+    videoDesc.textContent = desc;
+    if (vimeoIframe) vimeoIframe.src = VIMEO_EMBED_URL;
+    videoModal.removeAttribute('hidden');
+  };
+  const closeVideo = () => {
+    if (vimeoIframe) vimeoIframe.src = '';
+    videoModal.setAttribute('hidden', '');
+  };
+
+  document.getElementById('hero-demo-btn')?.addEventListener('click', () => {
+    openVideo('Francis ZIP-ROLL — 15s AI Demo', 'Unapproved preview of the modernized homepage video.');
+  });
+  document.querySelectorAll('.video-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => openVideo(btn.dataset.videoTitle, btn.dataset.videoDesc));
+  });
+  document.getElementById('video-modal-close')?.addEventListener('click', closeVideo);
+  document.getElementById('video-modal-backdrop')?.addEventListener('click', closeVideo);
+
+  // Quick-Configure & Cart
+  const configModal = document.getElementById('configure-modal');
+  const configName = document.getElementById('config-product-name');
+  const configPrice = document.getElementById('config-product-price');
+  const configColor = document.getElementById('config-color');
+  const cartDrawer = document.getElementById('cart-drawer');
+  const cartItems = document.getElementById('cart-items');
+  const cartSummary = document.getElementById('cart-summary');
+  const cartSubtotal = document.getElementById('cart-subtotal');
+  const toast = document.getElementById('toast');
+  let activePrice = 389;
+  const cart = [];
+
+  const showToast = (msg) => {
+    toast.textContent = msg;
+    toast.removeAttribute('hidden');
+    setTimeout(() => toast.setAttribute('hidden', ''), 2600);
+  };
+
+  const renderCart = () => {
+    const total = cart.reduce((s, i) => s + i.price, 0);
+    cartSummary.textContent = `$${total.toFixed(2)} • ${cart.length} Cart`;
+    cartSubtotal.textContent = `$${total.toFixed(2)}`;
+    if (!cart.length) {
+      cartItems.innerHTML = '<p class="cart-empty">Your cart is empty.</p>';
+      return;
+    }
+    cartItems.innerHTML = cart.map((item, idx) => `
+      <div class="cart-item">
+        <div><strong>${item.name}</strong><div style="font-size:11px;color:#5C5C58;">${item.color}</div></div>
+        <div><strong>$${item.price}</strong> <button class="remove-item" data-idx="${idx}">&times;</button></div>
+      </div>
+    `).join('');
+    cartItems.querySelectorAll('.remove-item').forEach((b) => {
+      b.addEventListener('click', () => { cart.splice(Number(b.dataset.idx), 1); renderCart(); });
+    });
+  };
+
+  document.querySelectorAll('.open-config-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.ecom-card');
+      configName.textContent = card.dataset.product;
+      activePrice = Number(card.dataset.price);
+      configPrice.textContent = `From $${activePrice}`;
+      const activeDot = card.querySelector('.swatch-dot.active');
+      if (activeDot) configColor.value = activeDot.dataset.color;
+      configModal.removeAttribute('hidden');
+    });
+  });
+
+  document.getElementById('config-modal-close')?.addEventListener('click', () => configModal.setAttribute('hidden', ''));
+  document.getElementById('config-modal-backdrop')?.addEventListener('click', () => configModal.setAttribute('hidden', ''));
+
+  document.getElementById('config-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const w = document.getElementById('config-width').value;
+    const h = document.getElementById('config-height').value;
+    cart.push({
+      name: `${configName.textContent} (${w}" × ${h}")`,
+      price: activePrice,
+      color: `${configColor.value} • ${document.getElementById('config-mount').value}`
+    });
+    renderCart();
+    configModal.setAttribute('hidden', '');
+    cartDrawer.removeAttribute('hidden');
+    showToast(`Added ${w}" × ${h}" screen to cart.`);
+  });
+
+  document.getElementById('cart-toggle')?.addEventListener('click', () => cartDrawer.removeAttribute('hidden'));
+  document.getElementById('cart-close')?.addEventListener('click', () => cartDrawer.setAttribute('hidden', ''));
+  document.getElementById('cart-backdrop')?.addEventListener('click', () => cartDrawer.setAttribute('hidden', ''));
+});
