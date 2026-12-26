@@ -22,7 +22,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .v2-header { position: sticky; top: 0; z-index: 40; background: rgba(245, 243, 239, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
 .v2-header-inner { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .logo-badge-dark { display: inline-flex; background: var(--dark); padding: 6px 12px; border-radius: 8px; }
-.official-logo-img { height: 28px; width: auto; }
+.official-logo-img { width: 120px; height: 120px; object-fit: contain; }
 .v2-nav { display: flex; gap: 20px; font-size: 13px; font-weight: 500; color: var(--muted); }
 .v2-nav a:hover { color: var(--text); }
 .v2-header-actions { display: flex; align-items: center; gap: 10px; }
