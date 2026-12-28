@@ -238,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const color = activeSwatch ? activeSwatch.dataset.color : 'Bronze';
 
       configProductName.textContent = name;
-      configProductPrice.textContent = `From $${activeConfigPrice}`;
+      configProductPrice.textContent = activeConfigPrice === 0 ? 'Call for price (937.738.4040)' : `From $${activeConfigPrice}`;
       if (name.includes('PVC Vinyl Frame')) {
         configColorSelect.innerHTML = '<option value="White" selected>White Only</option>';
       } else {

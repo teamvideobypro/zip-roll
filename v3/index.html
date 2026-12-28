@@ -29,9 +29,28 @@
         <button class="v3-cart-btn" id="cart-toggle" aria-label="Open shopping cart">
           <span id="cart-summary">$0.00 &bull; 0 Cart</span>
         </button>
+        <button class="v3-menu-btn" id="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
     </div>
   </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
+    <nav class="mobile-drawer-panel" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-header">
+        <span class="logo-badge-dark"><img src="../assets/logo-zip-roll.png" alt="Francis ZIP-ROLL Screen" class="official-logo-img" /></span>
+        <button class="v3-close-btn" id="mobile-drawer-close" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="#shop" class="mobile-nav-link">Products</a></li>
+        <li><a href="#gallery" class="mobile-nav-link">Gallery</a></li>
+        <li><a href="#video-hub" class="mobile-nav-link">Installation</a></li>
+        <li><a href="#faqs" class="mobile-nav-link">FAQs</a></li>
+      </ul>
+    </nav>
+  </div>
 
   <main>
     <!-- 1. Centered Editorial Hero + Rounded Showcase Image -->
@@ -115,10 +134,10 @@
             </div>
           </article>
 
-          <article class="ecom-card" data-product="Retractable Zip Roll Screen with PVC Vinyl Frame" data-price="279">
+          <article class="ecom-card" data-product="Retractable Zip Roll Screen with PVC Vinyl Frame" data-price="235">
             <div class="ecom-img-wrap">
               <img src="https://zip-roll.com/wp-content/uploads/2024/10/Retractable-Porch-Screening.jpg" alt="Retractable Zip Roll Screen with PVC Vinyl Frame" />
-              <span class="ecom-badge">From $279 &bull; White Only</span>
+              <span class="ecom-badge">From $235 &bull; White Only</span>
             </div>
             <div class="ecom-body">
               <h3>Retractable Zip Roll Screen with PVC Vinyl Frame</h3>
@@ -145,10 +164,10 @@
             </div>
           </article>
 
-          <article class="ecom-card" data-product="Clear Vinyl Retractable Curtains" data-price="319">
+          <article class="ecom-card" data-product="Clear Vinyl Retractable Curtains" data-price="0">
             <div class="ecom-img-wrap">
               <img src="https://zip-roll.com/wp-content/uploads/2024/10/Retractable-Patio-Screens.jpg" alt="Clear Vinyl Retractable Curtains" />
-              <span class="ecom-badge v3-badge-red">From $319 &bull; All-Weather</span>
+              <span class="ecom-badge v3-badge-red">Call for price &bull; All-Weather</span>
             </div>
             <div class="ecom-body">
               <h3>Clear Vinyl Retractable Curtains</h3>
@@ -180,16 +199,16 @@
 
         <div class="v3-3col-cards">
           <button class="v3-video-card video-trigger" data-video-type="youtube" data-video-url="https://www.youtube.com/embed/1Y8XEV4nAZs?autoplay=1" data-pdf="../assets/zip-roll-installation-instructions.pdf" data-video-title="Installation Guide: Retractable Screen with Aluminum Frame" data-video-desc="White, Sand, Clay, and Bronze powder-coated aluminum frame installation.">
-            <span class="v3-video-tag">0:15 Sample Clip &bull; Video Coming</span>
-            <h3>Aluminum Frame Guide</h3>
+            <span class="v3-video-tag">Installation Video</span>
+            <h3>Francis Zip Roll - Installation Video</h3>
           </button>
           <button class="v3-video-card video-trigger" data-video-type="youtube" data-video-url="https://www.youtube.com/embed/dSmPfdOO1hE?autoplay=1" data-pdf="../assets/zip-roll-installation-instructions.pdf" data-video-title="Installation Guide: PVC Vinyl Frame Retractable Screen" data-video-desc="White Only PVC Vinyl Frame retractable screen installation walkthrough.">
-            <span class="v3-video-tag">0:15 Sample Clip &bull; Video Coming</span>
-            <h3>PVC Vinyl Frame Guide</h3>
+            <span class="v3-video-tag">Step 6 Guide</span>
+            <h3>Install Vinyl Caps &amp; Cut Excess Screen</h3>
           </button>
           <button class="v3-video-card video-trigger" data-video-type="youtube" data-video-url="https://www.youtube.com/embed/VnhJRfLC-qI?autoplay=1" data-pdf="../assets/zip-roll-installation-instructions.pdf" data-video-title="Installation Guide: Commercial &amp; Fixed Screen Systems" data-video-desc="Non-retractable heavy-duty fixed and commercial screen systems.">
-            <span class="v3-video-tag">0:15 Sample Clip &bull; Video Coming</span>
-            <h3>Commercial Fixed Guide</h3>
+            <span class="v3-video-tag">Durability Test</span>
+            <h3>Durability Test for Garage Door Screens</h3>
           </button>
         </div>
       </div>
@@ -275,10 +294,6 @@
     <div class="modal-dialog">
       <div class="modal-header"><h3 id="modal-video-title">Video Preview</h3><button class="v3-close-btn" id="video-modal-close">&times;</button></div>
       <div class="modal-body">
-        <div class="unapproved-preview-bar">
-          <span class="unapproved-badge">Unapproved Preview</span>
-          <a href="https://vimeo.com/reviews/ae02aca6-5c6c-4be9-a0e6-effd9f34f8c9/videos/1258012723" target="_blank" rel="noopener noreferrer" style="font-size:13px;font-weight:600;text-decoration:underline;">Open in Vimeo Review &rarr;</a>
-        </div>
         <div class="modal-video-embed"><video id="local-demo-video" controls playsinline style="width:100%;height:100%;display:none;"></video><iframe id="vimeo-preview-iframe" src="" title="Francis ZIP-ROLL Unapproved Video Preview" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
         <p id="modal-video-desc" style="font-size:13px;color:#5C5C58;"></p>
         <div id="modal-pdf-box" style="margin-top:14px;padding-top:14px;border-top:1px solid #DCD9D2;display:none;">

@@ -141,9 +141,19 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .cart-total-row { display: flex; justify-content: space-between; }
 .toast { position: fixed; bottom: 24px; right: 24px; z-index: 80; background: var(--dark); color: #FFF; padding: 10px 18px; border-radius: 999px; font-size: 13px; }
 
+.v2-menu-btn { display: none; padding: 6px; border-radius: 8px; }
+.mobile-drawer { position: fixed; inset: 0; z-index: 60; }
+.mobile-drawer[hidden] { display: none; }
+.mobile-drawer-backdrop { position: absolute; inset: 0; background: rgba(20,20,19,0.5); }
+.mobile-drawer-panel { position: relative; width: 280px; max-width: 85vw; height: 100%; margin-left: auto; background: #FFF; padding: 24px; display: flex; flex-direction: column; }
+.mobile-drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.mobile-nav-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.mobile-nav-link { display: block; padding: 10px 12px; font-weight: 600; font-size: 15px; border-radius: 8px; }
+
 @media (max-width: 1024px) {
   .v2-hero-top, .v2-asym-grid, .v2-materials-grid, .v2-shop-grid, .v2-process-grid { grid-template-columns: 1fr 1fr; }
-  .v2-nav { display: none; }
+  .v2-nav, .hide-mobile { display: none; }
+  .v2-menu-btn { display: inline-flex; }
 }
 @media (max-width: 768px) {
   .v2-header-inner { gap: 8px; }

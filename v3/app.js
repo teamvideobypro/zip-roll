@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   document.getElementById('hero-demo-btn')?.addEventListener('click', () => {
-    openVideo('Francis ZIP-ROLL — 15s AI Demo', 'Unapproved preview of the modernized homepage video.', 'mp4');
+    openVideo('Francis ZIP-ROLL — 15s AI Demo', 'See how our custom-built retractable screens glide smoothly along powder-coated aluminum tracks to enclose your patio, garage, or porch in seconds.', 'mp4');
   });
   document.querySelectorAll('.video-trigger').forEach((btn) => {
     btn.addEventListener('click', () => openVideo(btn.dataset.videoTitle, btn.dataset.videoDesc, btn.dataset.videoType || 'youtube', btn.dataset.pdf || '../assets/zip-roll-installation-instructions.pdf', btn.dataset.videoUrl || YOUTUBE_INSTALL_EMBED));
@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const card = btn.closest('.ecom-card');
       configName.textContent = card.dataset.product;
       activePrice = Number(card.dataset.price);
-      configPrice.textContent = `From $${activePrice}`;
+      configPrice.textContent = activePrice === 0 ? 'Call for price (937.738.4040)' : `From $${activePrice}`;
       const activeDot = card.querySelector('.swatch-dot.active');
       if (configName.textContent.includes('PVC Vinyl Frame')) {
         configColor.innerHTML = '<option value="White" selected>White Only</option>';
@@ -157,4 +157,8 @@ document.addEventListener('DOMContentLoaded', () => {
     cartItems.innerHTML = `<div style="padding:14px;background:#EAE8E3;border-radius:8px;font-size:13px;"><strong>Demo Checkout Ready</strong><p style="margin-top:6px;color:#5C5C58;">Your custom order (${cart.length} item${cart.length > 1 ? 's' : ''}, ${cartSubtotal.textContent}) is ready. Call <strong>937.738.4040</strong> to finalize.</p></div>`;
     showToast('Demo checkout summary displayed.');
   });
+  document.getElementById('mobile-menu-toggle')?.addEventListener('click', () => document.getElementById('mobile-drawer')?.removeAttribute('hidden'));
+  document.getElementById('mobile-drawer-close')?.addEventListener('click', () => document.getElementById('mobile-drawer')?.setAttribute('hidden', ''));
+  document.getElementById('mobile-drawer-backdrop')?.addEventListener('click', () => document.getElementById('mobile-drawer')?.setAttribute('hidden', ''));
+  document.querySelectorAll('.mobile-nav-link').forEach((l) => l.addEventListener('click', () => document.getElementById('mobile-drawer')?.setAttribute('hidden', '')));
 });
